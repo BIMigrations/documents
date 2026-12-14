@@ -4,20 +4,25 @@ The documentation site for **BI Migrations** (bimigrations.com). Built as a
 fast, self-contained Vite + React + TypeScript single-page app with hash
 routing, so deep links work on any static host without server configuration.
 
-**Status: source pushed to https://github.com/BIMigrations/documents (branch
-`main`).** No hosting/deploy is configured yet — the site currently runs
-locally via `npm run dev` / `npm run preview`.
+**Status: live on GitHub Pages at https://bimigrations.github.io/documents/ —
+deploys automatically on every push to `main` via the GitHub Actions workflow
+in `.github/workflows/deploy-pages.yml`. Source:
+https://github.com/BIMigrations/documents (branch `main`).**
 
 ## Quick start
 
 ```bash
 npm install          # once
-npm run dev          # dev server on http://localhost:4173
+npm run dev          # dev server on http://localhost:4173/documents/
 npm run build        # typecheck + production build into dist/
-npm run preview      # serve the production build on http://localhost:4174
+npm run preview      # serve the production build on http://localhost:4174/documents/
 npm run test:e2e     # Playwright suite (32 tests; starts its own dev server)
 npm run screenshots  # capture evidence screenshots into screenshots/
 ```
+
+The local URLs include the `/documents/` base because `vite.config.ts` sets
+`base: '/documents/'` to match the GitHub Pages project-site path — local
+dev/preview mirror the production URLs exactly.
 
 The Playwright run needs its Chromium build once: `npx playwright install chromium`.
 

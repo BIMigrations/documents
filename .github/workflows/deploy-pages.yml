@@ -1,0 +1,80 @@
+# Deploy the documentation site to GitHub Pages.
+#
+# Standard Vite static-site Pages workflow: build dist/ on Node 20 and deploy
+# it with the official Pages actions. The first step switches the Pages source
+# from "deploy from a branch" (the legacy mode this repo started in, which
+# served the raw Vite source and rendered a blank page) to "GitHub Actions" —
+# actions/configure-pages only creates a workflow-sourced site when none
+# exists, it does not convert an existing legacy one.
+name: Deploy documentation site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Ensure Pages source is GitHub Actions (convert legacy branch source)
+        run: |
+          code=$(curl -s -o /tmp/pages.json -w "%{http_code}" -X PATCH \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/${{ github.repository }}/pages \
+            -d '{"build_type":"workflow"}') || code="curl-failed"
+          echo "PATCH /pages -> HTTP $code"
+          if [ "$code" = "404" ]; then
+            echo "Pages site not created yet; configure-pages (enablement) will create it as workflow-sourced."
+          elif [ "$code" != "200" ]; then
+            cat /tmp/pages.json || true
+            echo "::warning::Could not switch Pages source to workflow (HTTP $code). If the deploy step fails with a source error, switch it in repo Settings -> Pages."
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
