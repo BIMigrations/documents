@@ -1,0 +1,14 @@
+<!--
+  BI Migrations brand mark — the dashboard's Logo component
+  (bimdash src/vendor/components/brand/Logo.jsx) rendered in light mode:
+  top = ink-900 #0A0D12 (--text-primary), left = amber-600 #A8530F
+  (--provenance-source), right = teal-600 #0B7F6B (--provenance-target).
+  Geometry is identical to the component's three polygons.
+
+  NOTE: bimdash/public/favicon.svg (copied here previously, byte-identical)
+  hardcodes an off-palette amber #C7681B on the left face, which does not
+  match the logo the dashboard actually renders (amber-600 #A8530F) — that
+  pre-existing dashboard-side inconsistency is why the icon looked wrong.
+  This file corrects the fills to the exact token values.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72"><polygon points="36,6 64,21 36,36 8,21" fill="#0A0D12"></polygon><polygon points="8,21 36,36 36,66 8,51" fill="#A8530F"></polygon><polygon points="36,36 64,21 64,51 36,66" fill="#0B7F6B"></polygon></svg>

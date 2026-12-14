@@ -7,11 +7,23 @@
       name="description"
       content="Documentation for BI Migrations — guided business-intelligence platform migration journeys, from scan to sign-off."
     />
-    <meta name="theme-color" content="#0b7f6b" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7f6b'/%3E%3Ctext x='16' y='21.5' font-family='Arial, sans-serif' font-size='13' font-weight='700' fill='white' text-anchor='middle'%3EBI%3C/text%3E%3C/svg%3E"
-    />
+    <!-- Browser-chrome tint (mobile address bar), matching the dashboard's
+         index.html: the media-scoped pair covers the pre-JS frame by following
+         the OS; the unscoped tag is the resolved theme — theme-init.js sets it
+         before first paint and src/lib/theme.ts keeps it in sync. Colours are
+         --bg: paper-200 / ink-950. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F2EC" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#05070A" />
+    <meta name="theme-color" content="#F4F2EC" />
+    <!-- The dashboard's brand mark (Logo component colours, see public/favicon.svg).
+         The ?v=2 query busts browsers' sticky per-origin favicon caches, which keep
+         serving a previously cached icon (the old teal "BI" square) after the file
+         behind the URL changes. -->
+    <link rel="icon" type="image/svg+xml" href="/documents/favicon.svg?v=2" />
+    <!-- Pre-paint theme bootstrap (ported from the dashboard): sets
+         [data-theme="dark"] before the first frame when the stored preference
+         or the OS says dark. Must stay in lockstep with src/lib/theme.ts. -->
+    <script src="/documents/theme-init.js"></script>
     <title>BI Migrations Documentation</title>
   </head>
   <body>

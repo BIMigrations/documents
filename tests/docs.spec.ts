@@ -58,6 +58,18 @@ test('brand mark returns to the documentation home', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('BI Migrations Documentation')
 })
 
+test('brand mark is the dashboard cube with token-driven faces', async ({ page }) => {
+  await page.goto('/documents/#/')
+  // Three polygon faces (the dashboard Logo component's cube), not the old
+  // invented teal bar-chart square.
+  const faces = page.locator('.brand-mark polygon')
+  await expect(faces).toHaveCount(3)
+  await expect(faces.nth(1)).toHaveAttribute('fill', 'var(--provenance-source)')
+  await expect(faces.nth(2)).toHaveAttribute('fill', 'var(--provenance-target)')
+  // The tab favicon references the cache-busted brand-mark asset.
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /favicon\.svg\?v=2$/)
+})
+
 test('removed placeholder routes show not found', async ({ page }) => {
   for (const path of ['/api-reference', '/knowledge-base', '/changelog']) {
     await page.goto(`/documents/#${path}`)

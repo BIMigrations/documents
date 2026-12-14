@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
+import { ThemeToggle } from './ThemeToggle'
 
 function isDocsPath(pathname: string): boolean {
   return pathname === '/' || pathname.startsWith('/get-started') || pathname.startsWith('/core-concepts')
@@ -29,9 +30,14 @@ export default function TopNav({
         </button>
 
         <Link to="/" className="brand">
-          <svg className="brand-mark" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <rect width="32" height="32" rx="7" fill="var(--accent)" />
-            <path d="M9 22v-8M16 22V9M23 22v-5" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" />
+          {/* The dashboard's brand mark — same three-polygon cube as the vendor
+              Logo component (bimdash AppShell renders <Logo variant="mark" />),
+              with the same token-driven fills so it adapts to dark mode exactly
+              like the product's does. */}
+          <svg className="brand-mark" width="24" height="24" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+            <polygon points="36,6 64,21 36,36 8,21" fill="var(--ink)" />
+            <polygon points="8,21 36,36 36,66 8,51" fill="var(--provenance-source)" />
+            <polygon points="36,36 64,21 64,51 36,66" fill="var(--provenance-target)" />
           </svg>
           <span className="brand-name">BI Migrations</span>
           <span className="brand-badge">Docs</span>
@@ -52,6 +58,7 @@ export default function TopNav({
             <span className="search-btn-label">Search</span>
             <kbd>/</kbd>
           </button>
+          <ThemeToggle />
         </div>
       </div>
     </header>

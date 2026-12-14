@@ -1,22 +1,77 @@
-/* BI Migrations Documentation — clean professional light theme.
-   Palette echoes the product brand: teal accent on warm neutral surfaces. */
+/* BI Migrations Documentation — palette ported from the dashboard's design
+   kit (bimdash src/vendor/tokens/colors.css + semantic.css): ink = cool slate,
+   paper = warm cream, teal = the accent. Light is the default and
+   [data-theme="dark"] is a first-class peer, exactly like the product; the
+   switch is the [data-theme] attribute on <html> driven by src/lib/theme.ts
+   and public/theme-init.js. */
 
 :root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --ink: #14201d;
-  --muted: #5b6663;
-  --faint: #8a938f;
-  --accent: #0b7f6b;
-  --accent-strong: #096a5a;
-  --accent-soft: #e7f3f0;
-  --border: #e4e2da;
-  --border-strong: #cfd2c9;
-  --code-bg: #f4f3ee;
-  --shadow: 0 12px 32px rgba(16, 32, 28, 0.14);
+  --bg: #F4F2EC;             /* paper-200 — dashboard --surface-canvas */
+  --surface: #FFFFFF;        /* paper-000 — dashboard --surface-card */
+  --ink: #0A0D12;            /* ink-900 — dashboard --text-primary */
+  --muted: #3A424F;          /* ink-500 — dashboard --text-secondary */
+  --faint: #5F6874;          /* ink-400 — dashboard --text-tertiary */
+  --accent: #0B7F6B;         /* teal-600 — dashboard accent */
+  --accent-strong: #06554A;  /* teal-700 */
+  --accent-soft: #E6F7F3;    /* teal-050 — dashboard --surface-selected */
+  --on-accent: #FFFFFF;      /* paper-000 — dashboard --text-on-accent */
+  --provenance-source: #A8530F; /* amber-600 — dashboard Logo left face */
+  --provenance-target: #0B7F6B; /* teal-600 — dashboard Logo right face */
+  --border: rgba(10, 12, 16, 0.1);         /* dashboard --border-hairline */
+  --border-strong: rgba(10, 12, 16, 0.28); /* dashboard --border-strong */
+  --code-bg: #EFECE3;        /* paper-300 — dashboard --surface-code */
+  --overlay: rgba(10, 12, 16, 0.42);       /* dashboard --surface-overlay */
+  --topnav-bg: rgba(255, 255, 255, 0.92);
+  --mark-bg: #FBE7D5;        /* amber-100 — search highlight */
+  --mark-ink: inherit;
+  --shadow: 0 12px 32px rgba(10, 12, 16, 0.14);
+  --shadow-soft: 0 4px 14px rgba(10, 12, 16, 0.07);
+  /* Callout families — dashboard status colours (blue info / amber warn / red error) */
+  --callout-info-ink: #2E6BA8;    /* blue-500 */
+  --callout-info-bg: #EDF3FA;     /* blue-050 */
+  --callout-info-edge: #D9E7F5;   /* blue-100 */
+  --callout-warn-ink: #A8530F;    /* amber-600 */
+  --callout-warn-bg: #FCF2E9;     /* amber-050 */
+  --callout-warn-edge: #FBE7D5;   /* amber-100 */
+  --callout-danger-ink: #C0362C;  /* red-500 */
+  --callout-danger-bg: #FCEEEC;   /* red-050 */
+  --callout-danger-edge: #FADCD9; /* red-100 */
   --radius: 10px;
   --topnav-h: 60px;
   color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #05070A;             /* ink-950 — dashboard dark --surface-canvas */
+  --surface: #0E1217;        /* ink-850 — dashboard dark --surface-card */
+  --ink: #F3F0E8;            /* dashboard dark --text-primary */
+  --muted: #B9B6AE;          /* dashboard dark --text-secondary */
+  --faint: #8A929D;          /* ink-300 — dashboard dark --text-tertiary */
+  --accent: #19E0B8;         /* teal-400 — dashboard dark accent */
+  --accent-strong: #8FEEDA;  /* teal-200 — dashboard dark accent hover */
+  --accent-soft: rgba(25, 224, 184, 0.12); /* dashboard dark --surface-selected */
+  --on-accent: #05070A;      /* ink-950 — dashboard dark --text-on-accent */
+  --provenance-source: #FFB16A; /* amber-400 — dashboard dark Logo left face */
+  --provenance-target: #19E0B8; /* teal-400 — dashboard dark Logo right face */
+  --border: rgba(243, 240, 232, 0.1);
+  --border-strong: rgba(243, 240, 232, 0.32);
+  --code-bg: #12161D;        /* ink-800 — dashboard dark --surface-code */
+  --overlay: rgba(0, 0, 0, 0.62);
+  --topnav-bg: rgba(5, 7, 10, 0.92);
+  --mark-bg: #7E3D0A;        /* amber-700 */
+  --mark-ink: #FFD3AC;       /* amber-200 */
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --callout-info-ink: #79B4EE;               /* blue-400 */
+  --callout-info-bg: rgba(121, 180, 238, 0.14);
+  --callout-info-edge: rgba(121, 180, 238, 0.35);
+  --callout-warn-ink: #FFB16A;               /* amber-400 */
+  --callout-warn-bg: rgba(255, 177, 106, 0.14);
+  --callout-warn-edge: rgba(255, 177, 106, 0.35);
+  --callout-danger-ink: #FF6B5E;             /* red-400 */
+  --callout-danger-bg: rgba(255, 107, 94, 0.14);
+  --callout-danger-edge: rgba(255, 107, 94, 0.35);
+  color-scheme: dark;
 }
 
 * {
@@ -71,8 +126,8 @@ kbd {
 }
 
 mark {
-  background: #f5e9b8;
-  color: inherit;
+  background: var(--mark-bg);
+  color: var(--mark-ink);
   padding: 0 1px;
   border-radius: 3px;
 }
@@ -93,7 +148,7 @@ mark {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--topnav-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -143,7 +198,6 @@ mark {
 
 .brand-mark {
   display: block;
-  border-radius: 7px;
 }
 
 .brand-name {
@@ -548,33 +602,33 @@ mark {
 }
 
 .callout-tip {
-  border-left-color: #2563ae;
-  background: #eaf2fb;
-  border-color: #d3e2f4;
+  border-left-color: var(--callout-info-ink);
+  background: var(--callout-info-bg);
+  border-color: var(--callout-info-edge);
 }
 
 .callout-tip .callout-icon {
-  color: #2563ae;
+  color: var(--callout-info-ink);
 }
 
 .callout-important {
-  border-left-color: #8a5a00;
-  background: #faf3df;
-  border-color: #ead9b0;
+  border-left-color: var(--callout-warn-ink);
+  background: var(--callout-warn-bg);
+  border-color: var(--callout-warn-edge);
 }
 
 .callout-important .callout-icon {
-  color: #8a5a00;
+  color: var(--callout-warn-ink);
 }
 
 .callout-warning {
-  border-left-color: #b3541e;
-  background: #fbf1e8;
-  border-color: #ecd9c8;
+  border-left-color: var(--callout-danger-ink);
+  background: var(--callout-danger-bg);
+  border-color: var(--callout-danger-edge);
 }
 
 .callout-warning .callout-icon {
-  color: #b3541e;
+  color: var(--callout-danger-ink);
 }
 
 /* ---------- Prev/next pager ---------- */
@@ -624,7 +678,7 @@ mark {
 .search-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(16, 32, 28, 0.4);
+  background: var(--overlay);
   z-index: 60;
   display: flex;
   align-items: flex-start;
@@ -791,12 +845,12 @@ mark {
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
   background: var(--accent-strong);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-ghost {
@@ -848,7 +902,7 @@ mark {
 .home-card:hover {
   border-color: var(--accent);
   text-decoration: none;
-  box-shadow: 0 4px 14px rgba(16, 32, 28, 0.07);
+  box-shadow: var(--shadow-soft);
 }
 
 .home-card-title {
@@ -955,7 +1009,7 @@ mark {
     display: block;
     position: fixed;
     inset: var(--topnav-h) 0 0 0;
-    background: rgba(16, 32, 28, 0.4);
+    background: var(--overlay);
     z-index: 45;
   }
   .nav-burger {
