@@ -11,13 +11,13 @@ mkdirSync(outDir, { recursive: true })
 
 const shots = [
   // [filename, path, width, height, fullPage, openSearch, openDrawer]
-  // Paths include the '/documents/' base (GitHub Pages project-site path).
-  ['home-desktop.png', '/documents/#/', 1440, 900, false, false, false],
-  ['doc-page-desktop.png', '/documents/#/core-concepts/estate-scanner', 1440, 900, true, false, false],
-  ['doc-page-toc.png', '/documents/#/get-started/migration-workflow', 1600, 1000, false, false, false],
-  ['search-open.png', '/documents/#/get-started/welcome', 1440, 900, false, true, false],
-  ['home-mobile.png', '/documents/#/', 390, 844, false, false, false],
-  ['drawer-mobile.png', '/documents/#/get-started/welcome', 390, 844, false, false, true],
+  // Paths are relative to the site root (custom domain, no base prefix).
+  ['home-desktop.png', '/#/', 1440, 900, false, false, false],
+  ['doc-page-desktop.png', '/#/core-concepts/estate-scanner', 1440, 900, true, false, false],
+  ['doc-page-toc.png', '/#/get-started/migration-workflow', 1600, 1000, false, false, false],
+  ['search-open.png', '/#/get-started/welcome', 1440, 900, false, true, false],
+  ['home-mobile.png', '/#/', 390, 844, false, false, false],
+  ['drawer-mobile.png', '/#/get-started/welcome', 390, 844, false, false, true],
 ]
 
 const browser = await chromium.launch()

@@ -9,7 +9,7 @@ import { expect, test } from '@playwright/test'
 test('toggle sits in the top nav and the default is system (light, nothing stored)', async ({
   page,
 }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   const toggle = page.getByTestId('theme-toggle')
   await expect(toggle).toBeVisible()
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark')
@@ -25,7 +25,7 @@ test('toggle sits in the top nav and the default is system (light, nothing store
 test('cycling applies dark (attribute + palette) and persists across reload', async ({
   page,
 }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   const toggle = page.getByTestId('theme-toggle')
   await toggle.click() // system -> light
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark')
@@ -47,7 +47,7 @@ test('cycling applies dark (attribute + palette) and persists across reload', as
 test('cycling back to system clears the attribute and stores the explicit choice', async ({
   page,
 }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   const toggle = page.getByTestId('theme-toggle')
   await toggle.click() // system -> light
   await toggle.click() // light -> dark
@@ -61,7 +61,7 @@ test('cycling back to system clears the attribute and stores the explicit choice
 test('a stored dark choice themes surfaces, text and code surfaces', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bi-migrations-theme', 'dark'))
   // understanding-journeys carries a table (th uses the code-surface token).
-  await page.goto('/documents/#/get-started/understanding-journeys')
+  await page.goto('/#/get-started/understanding-journeys')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   // Top nav = ink-950 glass; table header = ink-800 #12161D; headings = #F3F0E8.
   await expect(page.locator('.topnav')).toHaveCSS('background-color', 'rgba(5, 7, 10, 0.92)')
@@ -73,14 +73,14 @@ test('a stored dark choice themes surfaces, text and code surfaces', async ({ pa
 
 test('a stored light choice renders the light palette (paper canvas)', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('bi-migrations-theme', 'light'))
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'dark')
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(244, 242, 236)')
   await expect(page.locator('.topnav')).toHaveCSS('background-color', 'rgba(255, 255, 255, 0.92)')
 })
 
 test('the toggle works on a content page and keeps the route', async ({ page }) => {
-  await page.goto('/documents/#/get-started/quickstart')
+  await page.goto('/#/get-started/quickstart')
   await expect(page.locator('.doc-title')).toHaveText('Quickstart')
   await page.getByTestId('theme-toggle').click() // system -> light
   await page.getByTestId('theme-toggle').click() // light -> dark

@@ -34,7 +34,7 @@ async function waitAppReady(page: import('@playwright/test').Page) {
 }
 
 test('home renders hero and both section card groups', async ({ page }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('BI Migrations Documentation')
   await expect(page.getByRole('heading', { name: 'Get started', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Core concepts', exact: true })).toBeVisible()
@@ -43,23 +43,23 @@ test('home renders hero and both section card groups', async ({ page }) => {
 })
 
 test('top navigation routes to every section', async ({ page }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   const cases: [string, string][] = [['Documentation', 'Welcome to BI Migrations']]
   for (const [label, heading] of cases) {
-    await page.goto('/documents/#/')
+    await page.goto('/#/')
     await page.click(`.topnav-links a:has-text("${label}")`)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
   }
 })
 
 test('brand mark returns to the documentation home', async ({ page }) => {
-  await page.goto('/documents/#/core-concepts/quotations')
+  await page.goto('/#/core-concepts/quotations')
   await page.click('.brand')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('BI Migrations Documentation')
 })
 
 test('brand mark is the dashboard cube with token-driven faces', async ({ page }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   // Three polygon faces (the dashboard Logo component's cube), not the old
   // invented teal bar-chart square.
   const faces = page.locator('.brand-mark polygon')
@@ -72,14 +72,14 @@ test('brand mark is the dashboard cube with token-driven faces', async ({ page }
 
 test('removed placeholder routes show not found', async ({ page }) => {
   for (const path of ['/api-reference', '/knowledge-base', '/changelog']) {
-    await page.goto(`/documents/#${path}`)
+    await page.goto(`/#${path}`)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
   }
 })
 
 for (const [section, slug, title] of ALL) {
   test(`deep link renders ${section}/${slug}`, async ({ page }) => {
-    await page.goto(`/documents/#/${section}/${slug}`)
+    await page.goto(`/#/${section}/${slug}`)
     await expect(page.locator('.doc-title')).toHaveText(title)
     await expect(page.locator('.doc-lede')).toBeVisible()
     await expect(page.locator('.md p').first()).toBeVisible()
@@ -89,7 +89,7 @@ for (const [section, slug, title] of ALL) {
 }
 
 test('unknown route shows not found with a way back', async ({ page }) => {
-  await page.goto('/documents/#/no/such/page')
+  await page.goto('/#/no/such/page')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found')
   await page.click('text=Go to the documentation')
   await expect(page.locator('.doc-title')).toHaveText('Welcome to BI Migrations')
@@ -97,7 +97,7 @@ test('unknown route shows not found with a way back', async ({ page }) => {
 
 test('sidebar navigates to all sixteen pages', async ({ page }) => {
   test.setTimeout(90_000)
-  await page.goto('/documents/#/get-started/welcome')
+  await page.goto('/#/get-started/welcome')
   for (const [section, slug, title] of ALL) {
     // Scope to the nav groups: the mobile-only top links (hidden on desktop)
     // share the "Documentation" href and would match first.
@@ -107,7 +107,7 @@ test('sidebar navigates to all sixteen pages', async ({ page }) => {
 })
 
 test('prev/next pager follows the canonical order', async ({ page }) => {
-  await page.goto('/documents/#/get-started/welcome')
+  await page.goto('/#/get-started/welcome')
   await expect(page.locator('.pager-card.prev')).toHaveCount(0)
   await page.click('.pager-card.next')
   await expect(page.locator('.doc-title')).toHaveText('Introduction to the platform')
@@ -117,7 +117,7 @@ test('prev/next pager follows the canonical order', async ({ page }) => {
 
 test('on-this-page anchor scrolls its heading into view', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/documents/#/core-concepts/estate-scanner')
+  await page.goto('/#/core-concepts/estate-scanner')
   const toc = page.getByTestId('on-this-page')
   await expect(toc).toBeVisible()
   await toc.locator('a', { hasText: 'What the send step shows' }).click()
@@ -129,18 +129,18 @@ test('on-this-page anchor scrolls its heading into view', async ({ page }) => {
 })
 
 test('callouts and tables render on content pages', async ({ page }) => {
-  await page.goto('/documents/#/get-started/understanding-journeys')
+  await page.goto('/#/get-started/understanding-journeys')
   await expect(page.locator('.md table')).toHaveCount(1)
   await expect(page.locator('.md th', { hasText: 'Step' })).toBeVisible()
-  await page.goto('/documents/#/core-concepts/quotations')
+  await page.goto('/#/core-concepts/quotations')
   await expect(page.locator('.callout', { hasText: 'Important' })).toBeVisible()
-  await page.goto('/documents/#/get-started/quickstart')
+  await page.goto('/#/get-started/quickstart')
   await expect(page.locator('.callout', { hasText: 'Note' }).first()).toBeVisible()
   await expect(page.locator('.callout', { hasText: 'Tip' }).first()).toBeVisible()
 })
 
 test('search opens with /, finds results and navigates', async ({ page }) => {
-  await page.goto('/documents/#/get-started/welcome')
+  await page.goto('/#/get-started/welcome')
   await waitAppReady(page)
   await page.keyboard.press('/')
   const dialog = page.getByTestId('search-dialog')
@@ -155,7 +155,7 @@ test('search opens with /, finds results and navigates', async ({ page }) => {
 })
 
 test('search shows a no-results state and closes on Escape', async ({ page }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   await page.getByTestId('search-open').click()
   await page.getByTestId('search-input').fill('zzzzqqqqx')
   await expect(page.getByTestId('search-no-results')).toBeVisible()
@@ -164,7 +164,7 @@ test('search shows a no-results state and closes on Escape', async ({ page }) =>
 })
 
 test('search keyboard navigation: arrow down then Enter navigates', async ({ page }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   await waitAppReady(page)
   await page.keyboard.press('/')
   await page.getByTestId('search-input').fill('estate scanner')
@@ -176,7 +176,7 @@ test('search keyboard navigation: arrow down then Enter navigates', async ({ pag
 })
 
 test('search hit with a heading deep-links to that section', async ({ page }) => {
-  await page.goto('/documents/#/')
+  await page.goto('/#/')
   await waitAppReady(page)
   await page.keyboard.press('/')
   await page.getByTestId('search-input').fill('pairing code')
@@ -196,14 +196,14 @@ test('search hit with a heading deep-links to that section', async ({ page }) =>
 test('every internal link on every page resolves to a real page', async ({ page }) => {
   const broken: string[] = []
   for (const root of CRAWL_ROOTS) {
-    await page.goto(`/documents/#${root}`)
+    await page.goto(`/#${root}`)
     const hrefs = await page
       .locator('a[href^="#/"]')
       .evaluateAll((els) =>
         els.map((e) => (e as HTMLAnchorElement).getAttribute('href') ?? ''),
       )
     for (const href of [...new Set(hrefs.filter(Boolean))]) {
-      await page.goto(`/documents/${href}`)
+      await page.goto(`/${href}`)
       const notFound = await page.getByText('Page not found').count()
       if (notFound > 0) broken.push(`${root} -> ${href}`)
     }
@@ -213,7 +213,7 @@ test('every internal link on every page resolves to a real page', async ({ page 
 
 test('desktop layout shows sidebar, content and on-this-page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/documents/#/core-concepts/quotations')
+  await page.goto('/#/core-concepts/quotations')
   await expect(page.locator('.sidebar')).toBeVisible()
   await expect(page.getByTestId('on-this-page')).toBeVisible()
   await expect(page.locator('.nav-burger')).toBeHidden()
@@ -221,7 +221,7 @@ test('desktop layout shows sidebar, content and on-this-page', async ({ page }) 
 
 test('mobile layout uses the drawer and has no horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/documents/#/get-started/welcome')
+  await page.goto('/#/get-started/welcome')
   await expect(page.locator('.nav-burger')).toBeVisible()
   await expect(page.getByTestId('on-this-page')).toBeHidden()
   // Drawer starts off-canvas.

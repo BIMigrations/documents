@@ -13,9 +13,9 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run dev -- --port 4173 --strictPort',
-    // vite.config sets base '/documents/' (GitHub Pages project path), so the
-    // app is served under /documents/ — health-check that URL, not the root.
-    url: 'http://localhost:4173/documents/',
+    // vite.config sets base '/', so the app is served at the root —
+    // health-check that URL.
+    url: 'http://localhost:4173/',
     reuseExistingServer: true,
     timeout: 60_000,
   },
